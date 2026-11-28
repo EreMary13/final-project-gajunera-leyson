@@ -1,24 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SPOTS - Student Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOTS Student Overview</title>
     <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
     <nav id="side-nav" aria-label="Main navigation">
         <h2>SPOT SYSTEM</h2>
         <ul>
-            <li><a href="overview.html">Dashboard</a></li>
-            <li><a href="app.html" aria-current="page">Student Dashboard</a></li>
+            <li><a href="overview.html" aria-current="page">Dashboard</a></li>
+            <li><a href="app.html">Student Dashboard</a></li>
             <li><a href="#contact">Contact Us</a></li>
         </ul>
-        <p id="last-login-info">
-            Last Login:
-            <span id="last-login-date">November 11, 2026</span>
-            <span id="last-login-time">2:00 PM</span>
-        </p>
+        <p id="last-login-info">Last Login: <span id="last-login-date">November 11, 2026 2:00 PM</span></p>
     </nav>
 
     <header>
@@ -39,95 +35,31 @@
     </header>
 
     <main>
-        <section id="student-profile" aria-label="Student Profile">
-            <h2>Student Profile</h2>
-            <p><span id="student-name"></span></p>
-            <p><span id="student-id"></span></p>
-            <p><span id="student-year-section"></span></p>
+        <section id="announcement-box" aria-label="Announcements">
+            <h2>Announcements</h2>
+            <p id="announcement-text">Welcome to SPOT System! Check your pending fees and clearance status below.</p>
         </section>
 
-        <section id="school-fees-section" class="fee-table-section" aria-label="School Fees">
-            <table>
-                <thead>
-                    <tr>
-                        <th>School Fees</th>
-                        <th>Fee</th>
-                        <th>Date Paid</th>
-                        <th>Time Paid</th>
-                        <th>Status</th>
-                        <th>Receipt</th>
-                    </tr>
-                </thead>
-                <tbody id="school-fees-body">
-                    <tr>
-                        <td>College Fee</td>
-                        <td>&#8369; 50</td>
-                        <td>November 4, 2026</td>
-                        <td>11:39 A.M.</td>
-                        <td><span class="status-badge status-paid">PAID</span></td>
-                        <td><button type="button" class="view-receipt-btn">View</button></td>
-                    </tr>
-                    <tr>
-                        <td>Event Fee</td>
-                        <td>&#8369; 80</td>
-                        <td>October 18, 2026</td>
-                        <td>9:05 A.M.</td>
-                        <td><span class="status-badge status-paid">PAID</span></td>
-                        <td><button type="button" class="view-receipt-btn">View</button></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="department-fees-section" class="fee-table-section" aria-label="Department Fees">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Department Fees</th>
-                        <th>Fee</th>
-                        <th>Date Paid</th>
-                        <th>Time Paid</th>
-                        <th>Status</th>
-                        <th>Receipt</th>
-                    </tr>
-                </thead>
-                <tbody id="department-fees-body">
-                    <tr>
-                        <td>Department Fee</td>
-                        <td>&#8369; 50</td>
-                        <td>November 1, 2026</td>
-                        <td>10:30 A.M.</td>
-                        <td><span class="status-badge status-paid">PAID</span></td>
-                        <td><button type="button" class="view-receipt-btn">View</button></td>
-                    </tr>
-                    <tr>
-                        <td>Jersey</td>
-                        <td>&#8369; 350</td>
-                        <td>-</td>
-                        <td>-</td>
-                        <td><span class="status-badge status-unpaid">UNPAID</span></td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>Event Fee</td>
-                        <td>&#8369; 70</td>
-                        <td>-</td>
-                        <td>-</td>
-                        <td><span class="status-badge status-unpaid">UNPAID</span></td>
-                        <td>-</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="receipt-section" aria-label="Receipt Details" hidden>
-            <h2>Receipt</h2>
-            <div id="receipt-details"></div>
-            <div id="receipt-actions">
-                <button type="button" id="print-receipt-btn">Print Receipt</button>
-                <button type="button" id="close-receipt-btn">Close</button>
+        <section id="overview-cards" aria-label="Fee and clearance summary">
+            <div class="summary-card">
+                <p id="current-semester">1st Semester A.Y. 2026-2027</p>
+                <h3>Current Semester and Academic Year</h3>
             </div>
-            <p id="print-status-msg" hidden></p>
+
+            <div class="summary-card">
+                <p id="school-fees-count">2</p>
+                <h3>Number of School Fees</h3>
+            </div>
+
+            <div class="summary-card">
+                <p id="department-fees-count">3</p>
+                <h3>Number of Department Fees</h3>
+            </div>
+
+            <div class="summary-card">
+                <p id="clearance-status">Not Cleared</p>
+                <h3>Clearance Current Status</h3>
+            </div>
         </section>
     </main>
 
