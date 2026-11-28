@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SPOTS - Student Dashboard</title>
+    <!-- Shared stylesheet across SPOTS pages -->
     <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
+    <!-- Left slide-out navigation drawer -->
     <nav id="side-nav" aria-label="Main navigation">
         <h2>SPOT SYSTEM</h2>
         <ul>
@@ -14,6 +16,7 @@
             <li><a href="app.html" aria-current="page">Student Dashboard</a></li>
             <li><a href="#contact">Contact Us</a></li>
         </ul>
+        <!-- Stacked login info pinned to the bottom of #side-nav -->
         <p id="last-login-info">
             Last Login:
             <span id="last-login-date">November 11, 2026</span>
@@ -21,6 +24,7 @@
         </p>
     </nav>
 
+    <!-- Top navy header bar with menu toggle and account dropdown -->
     <header>
         <button type="button" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
             &#9776;
@@ -39,6 +43,7 @@
     </header>
 
     <main>
+        <!-- Student profile fields filled dynamically by script.js (AC1.1) -->
         <section id="student-profile" aria-label="Student Profile">
             <h2>Student Profile</h2>
             <p><span id="student-name"></span></p>
@@ -46,12 +51,22 @@
             <p><span id="student-year-section"></span></p>
         </section>
 
-        <section id="school-fees-section" class="fee-table-section" aria-label="School Fees">
+        <!-- Read-only clearance status banner placed above fee tables (AC2.1) -->
+        <section id="clearance-banner" class="clearance-banner clearance-unpaid" aria-label="Clearance Status">
+            <p id="clearance-banner-status">
+                <strong>Clearance Status:</strong>
+                <span id="clearance-banner-label">NOT CLEARED</span>
+            </p>
+            <p id="clearance-banner-detail"></p>
+        </section>
+
+        <!-- School-Wide Fees table (AC1.1 & AC3.1) -->
+        <section id="school-fees-section" class="fee-table-section" aria-label="School-Wide Fees">
             <table>
                 <thead>
                     <tr>
-                        <th>School Fees</th>
-                        <th>Fee</th>
+                        <th>School-Wide Fees</th>
+                        <th>Amount</th>
                         <th>Date Paid</th>
                         <th>Time Paid</th>
                         <th>Status</th>
@@ -79,12 +94,13 @@
             </table>
         </section>
 
-        <section id="department-fees-section" class="fee-table-section" aria-label="Department Fees">
+        <!-- Department/Institutional Fees table (AC1.1 & AC3.1) -->
+        <section id="department-fees-section" class="fee-table-section" aria-label="Department/Institutional Fees">
             <table>
                 <thead>
                     <tr>
-                        <th>Department Fees</th>
-                        <th>Fee</th>
+                        <th>Department/Institutional Fees</th>
+                        <th>Amount</th>
                         <th>Date Paid</th>
                         <th>Time Paid</th>
                         <th>Status</th>
@@ -103,32 +119,37 @@
                     <tr>
                         <td>Jersey</td>
                         <td>&#8369; 350</td>
-                        <td>-</td>
-                        <td>-</td>
+                        <td>&mdash;</td>
+                        <td>&mdash;</td>
                         <td><span class="status-badge status-unpaid">UNPAID</span></td>
-                        <td>-</td>
+                        <td>&mdash;</td>
                     </tr>
                     <tr>
                         <td>Event Fee</td>
                         <td>&#8369; 70</td>
-                        <td>-</td>
-                        <td>-</td>
+                        <td>&mdash;</td>
+                        <td>&mdash;</td>
                         <td><span class="status-badge status-unpaid">UNPAID</span></td>
-                        <td>-</td>
+                        <td>&mdash;</td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
+        <!-- Pop-up receipt modal controlled by script.js -->
         <section id="receipt-section" aria-label="Receipt Details" hidden>
             <h2>Receipt</h2>
             <div id="receipt-details"></div>
-            <button type="button" id="print-receipt-btn">Print Receipt</button>
-            <button type="button" id="close-receipt-btn">Close</button>
+            <!-- Action buttons grouped so Close sits bottom-right at matching height -->
+            <div id="receipt-actions">
+                <button type="button" id="print-receipt-btn">Print Receipt</button>
+                <button type="button" id="close-receipt-btn">Close</button>
+            </div>
             <p id="print-status-msg" hidden></p>
         </section>
     </main>
 
+    <!-- Main dashboard script -->
     <script src="../script.js"></script>
 </body>
 </html>

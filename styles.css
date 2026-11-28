@@ -1,3 +1,4 @@
+/* Base reset and page defaults */
 * { box-sizing: border-box; }
 
 body, main {
@@ -9,9 +10,38 @@ body, main {
 
 main { width: 100%; padding: 20px 32px; }
 
+/* Student Profile section */
 #student-profile { padding: 28px 20px; text-align: center; }
 #student-profile h2, #student-profile p { margin: 6px 0; }
 #student-profile h2 { margin-top: 0; }
+
+/* Clearance Status Banner (AC2.1) */
+.clearance-banner {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border: 1px solid #cbd5e1;
+  border-left-width: 5px;
+  border-radius: 3px;
+}
+
+.clearance-banner p { margin: 0; }
+.clearance-banner p + p { margin-top: 4px; font-size: 0.92rem; }
+
+/* Unpaid / Not Cleared banner theme */
+.clearance-unpaid {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #9e2a2b;
+  color: #7f1d1d;
+}
+
+/* Paid / Cleared banner theme */
+.clearance-paid {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left-color: #2e7d32;
+  color: #14532d;
+}
 
 /* Fee Tables */
 .fee-table-section { margin-bottom: 16px; }
@@ -45,12 +75,13 @@ th:last-child, td:last-child { border-right: none; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:nth-child(odd) { background: #e5e7eb; }
 
+/* Column widths and fee name alignment */
 th:nth-child(1), td:nth-child(1) { width: 24%; text-align: left; padding-left: 36px; }
 th:nth-child(2), td:nth-child(2), th:nth-child(6), td:nth-child(6) { width: 14%; }
 th:nth-child(3), td:nth-child(3) { width: 18%; }
 th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { width: 15%; }
 
-/* Badges & Buttons */
+/* Status Badges & View Buttons */
 .status-badge {
   display: inline-block;
   min-width: 96px;
@@ -93,6 +124,7 @@ th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { width: 15%;
 #receipt-section[hidden], #account-dropdown[hidden] { display: none; }
 #receipt-section h2 { margin-top: 0; color: #1e3567; }
 
+/* Bottom-right button group inside the receipt modal */
 #receipt-actions {
   display: flex;
   justify-content: flex-end;
@@ -134,7 +166,7 @@ th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { width: 15%;
   text-align: right;
 }
 
-/* Header, Dropdown & Sidebar */
+/* Header, Account Dropdown & Slide-Out Sidebar */
 header {
   display: flex;
   justify-content: space-between;
@@ -188,6 +220,7 @@ header {
 #side-nav a { display: block; padding: 14px 20px; color: #ffffff; text-decoration: none; }
 #side-nav a:hover { background: rgba(255, 255, 255, 0.08); }
 
+/* Sidebar footer with stacked login date and time */
 #last-login-info {
   margin: auto 16px 0;
   padding-top: 14px;
@@ -199,7 +232,7 @@ header {
 #last-login-date { display: block; margin-top: 4px; font-size: 0.82rem; white-space: nowrap; }
 #last-login-time { display: block; margin-top: 2px; font-size: 0.8rem; white-space: nowrap; }
 
-/* Overview Page */
+/* Overview Page Cards */
 #announcement-box, .summary-card {
   background: #ffffff;
   border: 1px solid #94a3b8;
@@ -213,6 +246,7 @@ header {
 .summary-card p { margin: 0 0 6px; font-size: 1.15rem; font-weight: 700; }
 .summary-card h3 { margin: 0; font-size: 1rem; font-weight: 400; }
 
+/* Mobile layout adjustments */
 @media (max-width: 600px) {
   #overview-cards { grid-template-columns: 1fr; }
 }
