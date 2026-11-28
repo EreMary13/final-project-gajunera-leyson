@@ -48,3 +48,16 @@ Minimum of 5 meaningful AI logs.
 - **What I changed or rejected, and why:**
 - **How I tested it:**
 - **What I learned:**
+
+##Entry 1: 
+-User story: US1: View student profile, fee tables, and payment receipts
+
+-What I asked: "Shorten the CSS, center the sidebar links and table cells, put the login time below the date, make the student profile show up automatically with JavaScript, and add a receipt pop-up with a Print button that does not print and a Close button on the bottom right."
+
+-What the AI suggested: Shorter CSS rules with centered table columns, separate lines for the login date and time, JavaScript to fill in the student profile and receipt details, and a button container to line up the Print and Close buttons.
+
+-What I changed or rejected, and why: Moved the time below the date so it fits cleanly, centered the fees and PAID/UNPAID badges again after shortening the CSS, and matched the Print and Close button heights on the bottom right.
+
+-How I tested it: Opened app.html in the browser, toggled the menu and account dropdown, checked the profile and table text, opened a receipt pop-up, clicked Print to confirm it did not print, and clicked Close.
+
+-What I learned: Flexbox makes it easy to line up items in the sidebar and pop-up box without writing lots of CSS.

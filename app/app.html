@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPOTS - Student Dashboard</title>
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <nav id="side-nav" aria-label="Main navigation">
+        <h2>SPOT SYSTEM</h2>
+        <ul>
+            <li><a href="overview.html">Dashboard</a></li>
+            <li><a href="app.html" aria-current="page">Student Dashboard</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <p id="last-login-info">
+            Last Login:
+            <span id="last-login-date">November 11, 2026</span>
+            <span id="last-login-time">2:00 PM</span>
+        </p>
+    </nav>
+
+    <header>
+        <button type="button" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            &#9776;
+        </button>
+
+        <div id="account-menu">
+            <button type="button" id="account-toggle-btn" aria-expanded="false">
+                My Account &#9662;
+            </button>
+            <div id="account-dropdown" hidden>
+                <p id="header-student-name">LEYSON, KLAIRE MARIE</p>
+                <p>ID: <span id="header-student-id">20250000</span></p>
+                <a href="../index.html" id="logout-link">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="student-profile" aria-label="Student Profile">
+            <h2>Student Profile</h2>
+            <p><span id="student-name"></span></p>
+            <p><span id="student-id"></span></p>
+            <p><span id="student-year-section"></span></p>
+        </section>
+
+        <section id="school-fees-section" class="fee-table-section" aria-label="School Fees">
+            <table>
+                <thead>
+                    <tr>
+                        <th>School Fees</th>
+                        <th>Fee</th>
+                        <th>Date Paid</th>
+                        <th>Time Paid</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody id="school-fees-body">
+                    <tr>
+                        <td>College Fee</td>
+                        <td>&#8369; 50</td>
+                        <td>November 4, 2026</td>
+                        <td>11:39 A.M.</td>
+                        <td><span class="status-badge status-paid">PAID</span></td>
+                        <td><button type="button" class="view-receipt-btn">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>Event Fee</td>
+                        <td>&#8369; 80</td>
+                        <td>October 18, 2026</td>
+                        <td>9:05 A.M.</td>
+                        <td><span class="status-badge status-paid">PAID</span></td>
+                        <td><button type="button" class="view-receipt-btn">View</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="department-fees-section" class="fee-table-section" aria-label="Department Fees">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department Fees</th>
+                        <th>Fee</th>
+                        <th>Date Paid</th>
+                        <th>Time Paid</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody id="department-fees-body">
+                    <tr>
+                        <td>Department Fee</td>
+                        <td>&#8369; 50</td>
+                        <td>November 1, 2026</td>
+                        <td>10:30 A.M.</td>
+                        <td><span class="status-badge status-paid">PAID</span></td>
+                        <td><button type="button" class="view-receipt-btn">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>Jersey</td>
+                        <td>&#8369; 350</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="status-badge status-unpaid">UNPAID</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Event Fee</td>
+                        <td>&#8369; 70</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="status-badge status-unpaid">UNPAID</span></td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="receipt-section" aria-label="Receipt Details" hidden>
+            <h2>Receipt</h2>
+            <div id="receipt-details"></div>
+            <button type="button" id="print-receipt-btn">Print Receipt</button>
+            <button type="button" id="close-receipt-btn">Close</button>
+            <p id="print-status-msg" hidden></p>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>
