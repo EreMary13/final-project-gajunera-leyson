@@ -49,7 +49,7 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:**
 - **What I learned:**
 
-##Entry 1: 
+##Entry 1: 11/28/26
 -User story: US1: View student profile, fee tables, and payment receipts
 
 -What I asked: "Shorten the CSS, center the sidebar links and table cells, put the login time below the date, make the student profile show up automatically with JavaScript, and add a receipt pop-up with a Print button that does not print and a Close button on the bottom right."
@@ -61,3 +61,21 @@ Minimum of 5 meaningful AI logs.
 -How I tested it: Opened app.html in the browser, toggled the menu and account dropdown, checked the profile and table text, opened a receipt pop-up, clicked Print to confirm it did not print, and clicked Close.
 
 -What I learned: Flexbox makes it easy to line up items in the sidebar and pop-up box without writing lots of CSS.
+
+
+
+Entry 2: 11/29/26
+-US1: As a School Admin, I want to post school-wide fees for all departments so that campus-wide obligations apply to every student.
+- What I asked: Asked to connect the school admin fee form to the student pages (`app.html` and `overview.html`), and add links in `index.html` to open both pages.
+- What the AI suggested: Used `localStorage` (`spots_school_wide_fees`) to save new fees from the admin form, added those saved fees to the student's base fee count (`2`), updated the fee count and welcome message on load, and added `<a>` links in `index.html`.
+- What I changed or rejected, and why: None yet—used the code as given to test it.
+- How I tested it: Opened `index.html`, went to `admin/school-admin.html`, added a fee using the form, and opened or refreshed `app.html` and `overview.html` to see if the fee count and message went up.
+- What I learned: Different HTML pages can share data in the browser using `localStorage`, and checking if an element exists first (`if (...)`) prevents errors when one JS file is used on multiple pages.
+
+Entry 3: November 29, 2026
+-User story: US3: As a School Admin, I want to filter collection metrics, student counts, and posted fees by department or institute so that I can check records for a specific unit.
+-What I asked: Asked how to filter the admin overview and posted fees by department (ALL, ICS, IBM, ITE) so selecting a unit like ICS only shows ICS fees, student counts, and expected amounts, plus a way to reset back to all units.
+-What the AI suggested: Added department scope filtering (feeMatchesFilter, normalizeScope, and getFilteredStudentCount) in script.js, connected the <select> filter and Reset button listeners to re-render the breakdown cards and manageable fee list, and added empty-state banners when a selected unit has no posted fees.
+-What I changed or rejected, and why: Kept the native <select> dropdown and localStorage fee structure so existing posted fees work seamlessly without changing the overall layout.
+-How I tested it: Posted fees with different scopes (ALL, ICS, IBM, ITE), switched the department filter dropdown to ICS, verified that only ICS-matching fees and student counts appeared, and clicked Reset to confirm all units returned.
+-What I learned: Normalizing department values (ALL, ICS, IBM, ITE) and filtering the localStorage array before rendering lets one render function dynamically update student counts, expected totals, and empty states for any selected unit.
