@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPOTS - Admin Overview</title>
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <nav id="side-nav" aria-label="Main navigation">
+        <h2>SPOT SYSTEM</h2>
+        <ul>
+            <li><a href="admin-overview.html" aria-current="page">Admin Overview</a></li>
+            <li><a href="school-admin.html">Post School-Wide Fee</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <p id="last-login-info">
+            Last Login:
+            <span id="last-login-date">November 30, 2026</span>
+            <span id="last-login-time">12:14 AM</span>
+        </p>
+    </nav>
+
+    <header>
+        <button type="button" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            &#9776;
+        </button>
+
+        <div id="account-menu">
+            <button type="button" id="account-toggle-btn" aria-expanded="false">
+                My Account &#9662;
+            </button>
+            <div id="account-dropdown" hidden>
+                <p id="header-student-name">ADMIN ACCOUNT</p>
+                <p>Role: <span id="header-student-id">ADMIN</span></p>
+                <a href="../index.html" id="logout-link">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="posted-fees-section" aria-label="Posted School-Wide Fees">
+            <div class="section-toolbar">
+                <h2>Posted School-Wide Fees</h2>
+                <div class="filter-controls">
+                    <label for="overview-dept-filter">Department / Institute:</label>
+                    <select id="overview-dept-filter" name="overviewDeptFilter">
+                        <option value="ALL">All Departments (ALL)</option>
+                        <option value="ICS">ICS</option>
+                        <option value="IBM">IBM</option>
+                        <option value="ITE">ITE</option>
+                    </select>
+                    <button type="button" id="overview-reset-filter-btn" class="filter-reset-btn">Reset</button>
+                </div>
+            </div>
+
+            <div id="fee-breakdown-list" aria-label="Fee Boxes"></div>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>

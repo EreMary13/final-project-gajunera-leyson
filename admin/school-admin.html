@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School-Admin Page</title>
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <nav id="side-nav" aria-label="Main navigation">
+        <h2>SPOT SYSTEM</h2>
+        <ul>
+            <li><a href="admin-overview.html">Admin Overview</a></li>
+            <li><a href="school-admin.html" aria-current="page">Post School-Wide Fee</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <p id="last-login-info">
+            Last Login:
+            <span id="last-login-date">November 30, 2026</span>
+            <span id="last-login-time">12:32 AM</span>
+        </p>
+    </nav>
+
+    <header>
+        <button type="button" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            &#9776;
+        </button>
+
+        <div id="account-menu">
+            <button type="button" id="account-toggle-btn" aria-expanded="false">
+                My Account &#9662;
+            </button>
+            <div id="account-dropdown" hidden>
+                <p id="header-student-name">ADMIN ACCOUNT</p>
+                <p>Role: <span id="header-student-id">ADMIN</span></p>
+                <a href="../index.html" id="logout-link">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="posted-fees-manage-section" class="admin-panel-box" aria-label="Added School-Wide Fees">
+            <div class="section-toolbar">
+                <h2>Added School-Wide Fees</h2>
+                <div class="filter-controls">
+                    <label for="manage-dept-filter">Department / Institute:</label>
+                    <select id="manage-dept-filter" name="manageDeptFilter">
+                        <option value="ALL">All Departments (ALL)</option>
+                        <option value="ICS">ICS</option>
+                        <option value="IBM">IBM</option>
+                        <option value="ITE">ITE</option>
+                    </select>
+                    <button type="button" id="manage-reset-filter-btn" class="filter-reset-btn">Reset</button>
+                </div>
+            </div>
+            <div id="posted-fees-manage-list"></div>
+        </section>
+
+        <section id="school-wide-fee-section" class="admin-panel-box">
+            <h2>Post School-Wide Fee</h2>
+            <form id="school-wide-fee-form">
+                <div class="form-group">
+                    <label for="fee-description">Fee Description</label>
+                    <input type="text" id="fee-description" name="feeDescription" placeholder="e.g., Campus Athletic Fee" />
+                </div>
+
+                <div class="form-group">
+                    <label for="fee-amount">Amount</label>
+                    <input type="number" step="0.01" id="fee-amount" name="feeAmount" placeholder="e.g., 30" />
+                </div>
+
+                <div class="form-group">
+                    <label for="fee-deadline">Due Date</label>
+                    <input type="date" id="fee-deadline" name="feeDeadline" />
+                </div>
+
+                <div class="form-group">
+                    <label for="fee-department-scope">Department Scope</label>
+                    <select name="departmentScope" id="fee-department-scope">
+                        <option value="">Select Department Scope</option>
+                        <option value="ALL">All Departments</option>
+                        <option value="ICS">ICS</option>
+                        <option value="IBM">IBM</option>
+                        <option value="ITE">ITE</option>
+                    </select>
+                </div>
+
+                <p id="fee-form-error" role="alert" hidden></p>
+
+                <div class="form-actions">
+                    <button id="submit-form" type="submit">Submit Form</button>
+                    <button id="delete-form" type="reset">Reset Form</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="student-payment-lookup-section" class="admin-panel-box" aria-label="Mark Student Fee as Paid">
+            <h2>Student Payment Lookup &amp; Status Update</h2>
+
+            <form id="student-lookup-form">
+                <div class="form-group">
+                    <label for="lookup-student-id">Student ID</label>
+                    <input type="text" id="lookup-student-id" name="lookupStudentId" placeholder="e.g., 20250000" />
+                </div>
+
+                <div class="form-group">
+                    <label for="lookup-department">Department / Institute</label>
+                    <select id="lookup-department" name="lookupDepartment">
+                        <option value="">Select Department</option>
+                        <option value="ICS">ICS</option>
+                        <option value="IBM">IBM</option>
+                        <option value="ITE">ITE</option>
+                    </select>
+                </div>
+
+                <p id="lookup-error" role="alert" hidden></p>
+
+                <div class="form-actions">
+                    <button type="submit" id="search-student-btn">Search Student</button>
+                </div>
+            </form>
+
+            <div id="student-lookup-result" hidden></div>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>
