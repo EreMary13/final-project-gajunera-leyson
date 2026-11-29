@@ -21,8 +21,8 @@ Students can view and track their required fees and real-time clearance status, 
 - Fee Posting & Verification Page: Forms for posting new school-wide or departmental fees alongside a searchable student masterlist with one-click payment toggles and automatic clearance calculation.
 
 ## Team
-- Eirllich Maureen C. Gajunera – Developer / Developer
-- Klaire Marie C. Leyson – Developer / Developer
+- Eirllich Maureen C. Gajunera – Developer
+- Klaire Marie C. Leyson – Developer
 
 ## Live Link
 <!-- Add your GitHub Pages link once deployed. -->
