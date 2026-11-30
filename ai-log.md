@@ -50,7 +50,7 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:**
 
 ##Entry 1: 11/28/26
--User story: US1: View student profile, fee tables, and payment receipts
+-User story 1: View student profile, fee tables, and payment receipts
 
 -What I asked: "Shorten the CSS, center the sidebar links and table cells, put the login time below the date, make the student profile show up automatically with JavaScript, and add a receipt pop-up with a Print button that does not print and a Close button on the bottom right."
 
@@ -73,9 +73,21 @@ Entry 2: 11/29/26
 - What I learned: Different HTML pages can share data in the browser using `localStorage`, and checking if an element exists first (`if (...)`) prevents errors when one JS file is used on multiple pages.
 
 Entry 3: November 29, 2026
--User story: US3: As a School Admin, I want to filter collection metrics, student counts, and posted fees by department or institute so that I can check records for a specific unit.
+-User story 3: As a School Admin, I want to filter collection metrics, student counts, and posted fees by department or institute so that I can check records for a specific unit.
 -What I asked: Asked how to filter the admin overview and posted fees by department (ALL, ICS, IBM, ITE) so selecting a unit like ICS only shows ICS fees, student counts, and expected amounts, plus a way to reset back to all units.
 -What the AI suggested: Added department scope filtering (feeMatchesFilter, normalizeScope, and getFilteredStudentCount) in script.js, connected the <select> filter and Reset button listeners to re-render the breakdown cards and manageable fee list, and added empty-state banners when a selected unit has no posted fees.
 -What I changed or rejected, and why: Kept the native <select> dropdown and localStorage fee structure so existing posted fees work seamlessly without changing the overall layout.
 -How I tested it: Posted fees with different scopes (ALL, ICS, IBM, ITE), switched the department filter dropdown to ICS, verified that only ICS-matching fees and student counts appeared, and clicked Reset to confirm all units returned.
 -What I learned: Normalizing department values (ALL, ICS, IBM, ITE) and filtering the localStorage array before rendering lets one render function dynamically update student counts, expected totals, and empty states for any selected unit.
+
+
+User story:
+
+-US3: As a Department Treasurer, I want to view the student clearance list with real-time clearance statuses so that I can verify which students are automatically cleared once all required fees are paid.
+Connected with US1: As a Department Treasurer, I want to search, filter, and use a dropdown to update a student's fee status to Paid or Unpaid so that payment records stay accurate without manual errors.
+-What I asked: Asked whether paymentRecords could be removed since fees are already stored, and how the fee payment tracking and clearance tables work together in the code.
+-What the AI suggested: Explained that departmentFees only stores fee definitions while paymentRecords tracks per-student Paid/Unpaid statuses and timestamps (datePaid, timePaid), so removing paymentRecords would prevent persistence and clearance checks.
+Showed how renderPaymentTable() (US1) updates a payment record and calls refreshTreasurerUI(), which saves state and triggers renderClearanceTable() (US3) to recount paid fees out of applicable fees (paidCount / applicable.length) and automatically set a student's status to "Cleared" or "Not Cleared" using normalized non-dashed IDs.
+-What I changed or rejected, and why: Kept paymentRecords and non-dashed student IDs (stripDashes) rather than removing payment records or mixing dashed IDs, so changing a fee dropdown in US1 immediately and accurately reflects in US3's real-time clearance status without duplicate rows.
+-How I tested it: Changed a student's payment status dropdown between Paid and Unpaid in the payment table and checked that the clearance table updated the paid fee count (paidCount / applicable.length) and clearance badge (Cleared / Not Cleared) right away, including after clearing old dashed localStorage entries.
+-What I learned: I learned that updating a student's payment status in US1 automatically recalculates their clearance in US3 using their saved payment records, so I don't have to update clearance manually.
