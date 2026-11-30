@@ -376,12 +376,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const lookupForm = document.getElementById("student-lookup-form");
   const lookupError = document.getElementById("lookup-error");
   const lookupResult = document.getElementById("student-lookup-result");
+  const resetLookupBtn = document.getElementById("reset-lookup-btn");
 
   function renderStudentLookup(student, dept) {
     if (!lookupResult) return;
     const applicable = getSavedFees().filter(function (f) { return feeAppliesToStudent(f.departmentScope, dept); });
 
+    let unpaidCount = 0;
     let feesHtml = "";
+
     if (!applicable.length) {
       feesHtml = '<div class="empty-state-banner" role="status"><p>No posted fees currently apply to <strong>' + dept + "</strong>.</p></div>";
     } else {
@@ -389,6 +392,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const feeKey = getFeeKey(fee, idx);
         const payment = getFeePaymentRecord(student.id, feeKey);
         const isPaid = payment && payment.status === "PAID";
+        if (!isPaid) unpaidCount++;
         const statusClass = isPaid ? "status-paid" : "status-unpaid";
 
         feesHtml +=
@@ -413,12 +417,19 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
+    const isCleared = unpaidCount === 0;
+    const clearanceBadgeClass = isCleared ? "status-paid" : "status-unpaid";
+    const clearanceText = isCleared
+      ? "Cleared in School-Wide Fees"
+      : "Not Yet Cleared in School-Wide Fees (" + unpaidCount + " remaining fee" + (unpaidCount > 1 ? "s" : "") + ")";
+
     lookupResult.innerHTML =
       '<div class="student-match-card">' +
         "<p><strong>Student Name:</strong> " + student.name + "</p>" +
         "<p><strong>Student ID:</strong> " + student.id + "</p>" +
         "<p><strong>Department:</strong> " + dept + "</p>" +
         "<p><strong>Year &amp; Section:</strong> " + student.yearSection + "</p>" +
+        '<p><strong>Clearance Status:</strong> <span class="status-badge ' + clearanceBadgeClass + '">' + clearanceText + "</span></p>" +
       "</div><h3>Applicable Fees</h3>" + feesHtml;
     lookupResult.hidden = false;
 
@@ -427,6 +438,19 @@ document.addEventListener("DOMContentLoaded", function () {
         updateFeePaymentStatusForStudent(student.id, sel.getAttribute("data-fee-key"), sel.value);
         renderStudentLookup(student, dept);
       });
+    });
+  }
+
+  if (resetLookupBtn) {
+    resetLookupBtn.addEventListener("click", function () {
+      if (lookupForm) lookupForm.reset();
+      toggleError(lookupError, "");
+      if (lookupResult) {
+        lookupResult.hidden = true;
+        lookupResult.innerHTML = "";
+      }
+      const idInput = document.getElementById("lookup-student-id");
+      if (idInput) idInput.focus();
     });
   }
 
