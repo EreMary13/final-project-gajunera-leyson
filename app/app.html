@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPOTS - Student Dashboard</title>
+    <!-- Shared stylesheet across SPOTS pages -->
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <!-- Left slide-out navigation drawer -->
+    <nav id="side-nav" aria-label="Main navigation">
+        <h2>SPOT SYSTEM</h2>
+        <ul>
+            <li><a href="overview.html">Dashboard</a></li>
+            <li><a href="app.html" aria-current="page">Student Dashboard</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <!-- Stacked login info pinned to the bottom of #side-nav -->
+        <p id="last-login-info">
+            Last Login:
+            <span id="last-login-date">November 11, 2026</span>
+            <span id="last-login-time">2:00 PM</span>
+        </p>
+    </nav>
+
+    <!-- Top navy header bar with menu toggle and account dropdown -->
+    <header>
+        <button type="button" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            &#9776;
+        </button>
+
+        <div id="account-menu">
+            <button type="button" id="account-toggle-btn" aria-expanded="false">
+                My Account &#9662;
+            </button>
+            <div id="account-dropdown" hidden>
+                <p id="header-student-name">LEYSON, KLAIRE MARIE</p>
+                <p>ID: <span id="header-student-id">20250000</span></p>
+                <a href="../index.html" id="logout-link">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Student profile fields filled dynamically by script.js (AC1.1) -->
+        <section id="student-profile" aria-label="Student Profile">
+            <h2>Student Profile</h2>
+            <p><span id="student-name"></span></p>
+            <p><span id="student-id"></span></p>
+            <p><span id="student-year-section"></span></p>
+        </section>
+
+        <!-- Read-only clearance status banner placed above fee tables (AC2.1) -->
+        <section id="clearance-banner" class="clearance-banner clearance-unpaid" aria-label="Clearance Status">
+            <p id="clearance-banner-status">
+                <strong>Clearance Status:</strong>
+                <span id="clearance-banner-label">NOT CLEARED</span>
+            </p>
+            <p id="clearance-banner-detail"></p>
+        </section>
+
+        <!-- School-Wide Fees table (AC1.1 & AC3.1) -->
+        <section id="school-fees-section" class="fee-table-section" aria-label="School-Wide Fees">
+            <table>
+                <thead>
+                    <tr>
+                        <th>School-Wide Fees</th>
+                        <th>Amount</th>
+                        <th>Date Paid</th>
+                        <th>Time Paid</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody id="school-fees-body"></tbody>
+            </table>
+        </section>
+
+        <!-- Department/Institutional Fees table (AC1.1 & AC3.1) -->
+        <section id="department-fees-section" class="fee-table-section" aria-label="Department/Institutional Fees">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department/Institutional Fees</th>
+                        <th>Amount</th>
+                        <th>Date Paid</th>
+                        <th>Time Paid</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody id="department-fees-body">
+                    <tr>
+                        <td>Department Fee</td>
+                        <td>&#8369; 50</td>
+                        <td>November 1, 2026</td>
+                        <td>10:30 A.M.</td>
+                        <td><span class="status-badge status-paid">PAID</span></td>
+                        <td><button type="button" class="view-receipt-btn">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>Jersey</td>
+                        <td>&#8369; 350</td>
+                        <td>&mdash;</td>
+                        <td>&mdash;</td>
+                        <td><span class="status-badge status-unpaid">UNPAID</span></td>
+                        <td>&mdash;</td>
+                    </tr>
+                    <tr>
+                        <td>Event Fee</td>
+                        <td>&#8369; 70</td>
+                        <td>&mdash;</td>
+                        <td>&mdash;</td>
+                        <td><span class="status-badge status-unpaid">UNPAID</span></td>
+                        <td>&mdash;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Pop-up receipt modal controlled by script.js -->
+        <section id="receipt-section" aria-label="Receipt Details" hidden>
+            <h2>Receipt</h2>
+            <div id="receipt-details"></div>
+            <!-- Action buttons grouped so Close sits bottom-right at matching height -->
+            <div id="receipt-actions">
+                <button type="button" id="print-receipt-btn">Print Receipt</button>
+                <button type="button" id="close-receipt-btn">Close</button>
+            </div>
+            <p id="print-status-msg" hidden></p>
+        </section>
+    </main>
+
+    <!-- Main dashboard script -->
+    <script src="../script.js"></script>
+</body>
+</html>

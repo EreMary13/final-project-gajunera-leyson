@@ -18,26 +18,22 @@ US - User Story
 -->
 
 ### Feature: Department Treasurer Dashboard
-US1: As a User, I want to search student records using a search bar, So that I can retrieve specific student fee entries from the database.
+US1: As a Department Treasurer, I want to search, filter, and use a dropdown to update a student's fee status to Paid or Unpaid so that payment records stay accurate without manual errors.
 
-US2: As a User, I want to filter student records by payment status (Paid or Unpaid), So that I can display categorized lists of student fee records.
+US2: As a Department Treasurer, I want to post department-specific or year-level fees so that students in my assigned group are billed for their required fees.
 
-US3: As a User, I want to select "Paid" or "Unpaid" from a dropdown menu for each student record, So that I can update payment statuses using standardized input values.
-
+US3: As a Department Treasurer, I want to view the student clearance list with real-time clearance statuses so that I can verify which students are automatically cleared once all required fees are paid.
 
 ### Feature: School Admin Dashboard
-US1: As a User, I want to create and publish school-wide fee entries on the dashboard, So that standardized fee requirements are applied to all student records across every department.
+School Admin US1: As a School Admin, I want to post school-wide fees for all departments so that campus-wide obligations apply to every student.
 
-US2: As a User, I want to view aggregated collection metrics and payment totals on the dashboard, So that I can track overall financial collection status across all departments.
+US2: As a School Admin, I want to view collection metrics, student counts, and financial statistics on the officer dashboard so that I can monitor financial progress across the school.
 
-US3: As a User, I want to inspect payment logs and fee statuses across all departments from a centralized dashboard,
-So that I can verify data consistency and record accuracy across the institution.
+US3: As a School Admin, I want to filter collection metrics, student counts, and posted fees by department or institute so that I can check records for a specific unit.
 
+### Feature: Student Dashboard
+US1: As a Student, I want to view my School-Wide Fees and Institutional/Department Fees on my dashboard so that I can track my Paid and Unpaid balances.
 
-### Feature: Student Dashboard 
-US1: As a User, I want to view assigned fees and itemized unpaid balances on a centralized dashboard, So that I can identify pending financial obligations and exact amounts due.
+US2: As a Student, I want to check my real-time clearance status banner and read-only dashboard view so that I know whether I am cleared and cannot accidentally alter records.
 
-US2: As a User, I want to view digital receipts for completed transactions on the dashboard, So that I can access verified payment records for each settled fee.
-
-US3: As a User, I want to view my real-time clearance status on the dashboard, So that I can verify my current clearance eligibility based on updated fee records.
-
+US3: As a Student, I want to view the receipt for any fee marked as Paid so that I have proof of my completed payment.

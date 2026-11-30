@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOTS Student Overview</title>
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <nav id="side-nav" aria-label="Main navigation">
+        <h2>SPOT SYSTEM</h2>
+        <ul>
+            <li><a href="overview.html" aria-current="page">Dashboard</a></li>
+            <li><a href="app.html">Student Dashboard</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <p id="last-login-info">
+            Last Login:
+            <span id="last-login-date">November 11, 2026</span>
+            <span id="last-login-time">2:00 PM</span>
+        </p>
+    </nav>
+
+    <header>
+        <button type="button" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            &#9776;
+        </button>
+
+        <div id="account-menu">
+            <button type="button" id="account-toggle-btn" aria-expanded="false">
+                My Account &#9662;
+            </button>
+            <div id="account-dropdown" hidden>
+                <p id="header-student-name">LEYSON, KLAIRE MARIE</p>
+                <p>ID: <span id="header-student-id">20250000</span></p>
+                <a href="../index.html" id="logout-link">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="announcement-box" aria-label="Announcements">
+            <h2>Announcements</h2>
+            <p id="announcement-text">Welcome to SPOT System! Check your pending fees and clearance status below.</p>
+        </section>
+
+        <section id="overview-cards" aria-label="Fee and clearance summary">
+            <div class="summary-card">
+                <p id="current-semester">1st Semester A.Y. 2026-2027</p>
+                <h3>Current Semester and Academic Year</h3>
+            </div>
+
+            <div class="summary-card">
+                <p id="school-fees-count">0</p>
+                <h3>Number of School Fees</h3>
+            </div>
+
+            <div class="summary-card">
+                <p id="department-fees-count">3</p>
+                <h3>Number of Department Fees</h3>
+            </div>
+
+            <div class="summary-card">
+                <p id="clearance-status">Not Cleared</p>
+                <h3>Clearance Current Status</h3>
+            </div>
+        </section>
+    </main>
+
+   <script src="../script.js"></script>
+</body>
+</html>
