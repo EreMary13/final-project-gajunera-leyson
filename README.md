@@ -25,4 +25,4 @@ Students can view and track their required fees and real-time clearance status, 
 - Klaire Marie C. Leyson – Developer
 
 ## Live Link
-[<!-- Add your GitHub Pages link once deployed. -->](https://eremary13.github.io/final-project-gajunera-leyson/)
+https://eremary13.github.io/final-project-gajunera-leyson/
