@@ -28,7 +28,14 @@
 
         <div id="account-menu">
             <button type="button" id="account-toggle-btn" aria-expanded="false">
-                My Account &#9662;
+                <span class="account-btn-inner">
+                    <svg class="account-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>My Account</span>
+                    <span aria-hidden="true">&#9662;</span>
+                </span>
             </button>
             <div id="account-dropdown" hidden>
                 <p id="header-student-name">ADMIN ACCOUNT</p>
@@ -39,6 +46,38 @@
     </header>
 
     <main>
+        <section class="banner-box" aria-label="School Fee Summary">
+            <div class="banner-header">
+                <h3>School Fee Summary</h3>
+                <span class="badge badge-live">Real-Time Sync</span>
+            </div>
+            <p class="banner-subtext">
+                Welcome back, School Admin. Overview of school-wide fees, student counts, and departments.
+            </p>
+        </section>
+
+        <section class="stats-grid" aria-label="School Fee Statistics">
+            <div class="stat-card">
+                <h4 id="admin-current-semester">1st Semester A.Y. 2026-2027</h4>
+                <p>Current Semester and Academic Year</p>
+            </div>
+
+            <div class="stat-card">
+                <h4 id="admin-total-students">900</h4>
+                <p>Overall Number of Students</p>
+            </div>
+
+            <div class="stat-card">
+                <h4 id="admin-school-fees-count">0</h4>
+                <p>Number of School Fees</p>
+            </div>
+
+            <div class="stat-card">
+                <h4 id="admin-departments-list">ICS, IBM, ITE</h4>
+                <p>List of Departments</p>
+            </div>
+        </section>
+
         <section id="posted-fees-section" aria-label="Posted School-Wide Fees">
             <div class="section-toolbar">
                 <h2>Posted School-Wide Fees</h2>

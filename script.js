@@ -1,49 +1,57 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // =========================================================
+  // 1. STORAGE HELPERS & SHARED DATA
+  // =========================================================
   const STORAGE_KEY = "spots_school_wide_fees";
   const PAYMENTS_KEY = "spots_fee_payments";
   const LAST_LOGIN_KEY = "spots_last_login";
   const BASE_SCHOOL_FEES = 0;
-  const DEPT_FEES = 3;
   const SEMESTER = "1st Semester A.Y. 2026-2027";
+  const DEPARTMENTS = ["ICS", "IBM", "ITE"];
   const DEPT_STUDENT_COUNTS = { ICS: 300, IBM: 300, ITE: 300, ALL: 900 };
 
   const STUDENTS_LIST = [
-    { name: "LEYSON, KLAIRE MARIE", id: "20250000", yearSection: "2nd Year - BSIT", department: "ICS" },
-    { name: "DELA CRUZ, MARCO ANTONIO", id: "20250001", yearSection: "2nd Year - BSCS", department: "ICS" },
-    { name: "REYES, HANNAH MAE", id: "20250002", yearSection: "2nd Year - BSBA", department: "IBM" },
-    { name: "SANTOS, JOSHUA PAUL", id: "20250003", yearSection: "2nd Year - BSED", department: "ITE" }
+    { name: "LEYSON, KLAIRE MARIE", id: "20250000", yearSection: "2nd Year - BSIT", year: "2nd Year", department: "ICS" },
+    { name: "DELA CRUZ, MARCO ANTONIO", id: "20250001", yearSection: "2nd Year - BSCS", year: "2nd Year", department: "ICS" },
+    { name: "REYES, HANNAH MAE", id: "20250002", yearSection: "2nd Year - BSBA", year: "2nd Year", department: "IBM" },
+    { name: "SANTOS, JOSHUA PAUL", id: "20250003", yearSection: "2nd Year - BSED", year: "2nd Year", department: "ITE" }
   ];
-
   const STUDENT = STUDENTS_LIST[0];
 
-  // Shared localStorage helpers
-  function readJsonArray(key) {
+  function loadJson(key, fallback) {
     try {
-      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
+      const data = JSON.parse(localStorage.getItem(key));
+      return data !== null ? data : fallback;
     } catch (err) {
-      return [];
+      return fallback;
     }
   }
 
-  function writeJson(key, value) {
+  function saveJson(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
   }
 
-  function getSavedFees() { return readJsonArray(STORAGE_KEY); }
-  function getSavedPayments() { return readJsonArray(PAYMENTS_KEY); }
+  function getSavedFees() {
+    const fees = loadJson(STORAGE_KEY, []);
+    return Array.isArray(fees) ? fees : [];
+  }
+
+  function getSavedPayments() {
+    const payments = loadJson(PAYMENTS_KEY, []);
+    return Array.isArray(payments) ? payments : [];
+  }
 
   function saveFee(fee) {
     const fees = getSavedFees();
     fees.push(fee);
-    writeJson(STORAGE_KEY, fees);
+    saveJson(STORAGE_KEY, fees);
   }
 
   function deleteFeeAtIndex(index) {
     const fees = getSavedFees();
     if (index >= 0 && index < fees.length) {
       fees.splice(index, 1);
-      writeJson(STORAGE_KEY, fees);
+      saveJson(STORAGE_KEY, fees);
     }
   }
 
@@ -74,10 +82,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (idx >= 0) payments[idx] = record;
     else payments.push(record);
-    writeJson(PAYMENTS_KEY, payments);
+    saveJson(PAYMENTS_KEY, payments);
   }
 
-  // Scope and filter helpers
   function normalizeScope(scope) {
     const clean = scope ? String(scope).toUpperCase().trim() : "ALL";
     return Object.prototype.hasOwnProperty.call(DEPT_STUDENT_COUNTS, clean) ? clean : "ALL";
@@ -98,7 +105,15 @@ document.addEventListener("DOMContentLoaded", function () {
     return DEPT_STUDENT_COUNTS[f === "ALL" ? normalizeScope(feeScope) : f];
   }
 
-  // Current login display & storage on load (app.html & overview.html)
+  function toggleError(el, msg) {
+    if (!el) return;
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+
+  // =========================================================
+  // 2. HEADER, SIDEBAR & LAST LOGIN
+  // =========================================================
   const lastLoginDateEl = document.getElementById("last-login-date");
   const lastLoginTimeEl = document.getElementById("last-login-time");
   if (lastLoginDateEl || lastLoginTimeEl) {
@@ -107,12 +122,11 @@ document.addEventListener("DOMContentLoaded", function () {
       date: now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
       time: now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
     };
-    writeJson(LAST_LOGIN_KEY, currentLogin);
+    saveJson(LAST_LOGIN_KEY, currentLogin);
     if (lastLoginDateEl) lastLoginDateEl.textContent = currentLogin.date;
     if (lastLoginTimeEl) lastLoginTimeEl.textContent = currentLogin.time;
   }
 
-  // Navigation & account dropdown
   const menuBtn = document.getElementById("menu-toggle-btn");
   const sideNav = document.getElementById("side-nav");
   const accountBtn = document.getElementById("account-toggle-btn");
@@ -137,80 +151,186 @@ document.addEventListener("DOMContentLoaded", function () {
     logoutLink.addEventListener("click", function () { sessionStorage.clear(); });
   }
 
-  // Student profile & overview summary
-  const savedFees = getSavedFees();
-  const studentApplicableFees = savedFees.filter(function (fee) {
-    return feeAppliesToStudent(fee.departmentScope, STUDENT.department);
+  // =========================================================
+  // 3. TREASURER DASHBOARD STATE & HELPERS
+  // =========================================================
+  const TREASURER_SESSION_KEY = "spots_treasurer_current_session";
+  const TREASURER_LAST_LOGIN_KEY = "spots_treasurer_last_login";
+  const TREASURER_FEES_KEY = "spots_treasurer_fees";
+  const TREASURER_STUDENTS_KEY = "spots_treasurer_students";
+  const TREASURER_PAYMENTS_KEY = "spots_treasurer_payments";
+
+  const DEFAULT_TREASURER_STUDENTS = [
+    { id: "20250000", name: "LEYSON, KLAIRE MARIE", year: "2nd Year" },
+    { id: "2023-00142", name: "Juan Dela Cruz", year: "4th Year" },
+    { id: "2024-00518", name: "Maria Clara Santos", year: "3rd Year" },
+    { id: "2025-00891", name: "Jose Rizalino", year: "2nd Year" },
+    { id: "2026-01104", name: "Gabriela Silang", year: "1st Year" }
+  ];
+
+  let departmentFees = loadJson(TREASURER_FEES_KEY, [
+    { name: "ICS Organization Fee", amount: 150, target: "ALL", dueDate: "2026-09-15" },
+    { name: "ICS Intramurals Jersey", amount: 350, target: "ALL", dueDate: "2026-10-01" },
+    { name: "Capstone Defense Fee", amount: 500, target: "4th Year", dueDate: "2026-11-10" }
+  ]);
+
+  let students = loadJson(TREASURER_STUDENTS_KEY, DEFAULT_TREASURER_STUDENTS);
+  DEFAULT_TREASURER_STUDENTS.forEach(function (def) {
+    if (!students.some(function (s) { return s.id === def.id; })) students.push(def);
   });
-  const totalSchoolFees = BASE_SCHOOL_FEES + studentApplicableFees.length;
-  const hasUnpaid = studentApplicableFees.some(function (fee, idx) {
-    const payment = getFeePaymentRecord(STUDENT.id, getFeeKey(fee, idx));
-    return !(payment && payment.status === "PAID");
-  });
 
-  const textMap = {
-    "student-name": STUDENT.name,
-    "student-id": STUDENT.id,
-    "student-year-section": STUDENT.yearSection,
-    "current-semester": SEMESTER,
-    "school-fees-count": String(totalSchoolFees),
-    "department-fees-count": String(DEPT_FEES),
-    "clearance-status": hasUnpaid ? "Not Cleared" : "Cleared",
-    "announcement-text": "Welcome to SPOT System! You currently have " + totalSchoolFees +
-      " school fees and " + DEPT_FEES + " department fees for " + SEMESTER + "."
-  };
+  let paymentRecords = loadJson(TREASURER_PAYMENTS_KEY, [
+    { recordId: "REC-KL-1", studentId: "20250000", feeName: "ICS Organization Fee", status: "Unpaid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-KL-2", studentId: "20250000", feeName: "ICS Intramurals Jersey", status: "Unpaid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-1", studentId: "202300142", feeName: "ICS Organization Fee", status: "Paid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-2", studentId: "202300142", feeName: "ICS Intramurals Jersey", status: "Paid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-3", studentId: "202300142", feeName: "Capstone Defense Fee", status: "Paid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-4", studentId: "202400518", feeName: "ICS Organization Fee", status: "Paid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-5", studentId: "202400518", feeName: "ICS Intramurals Jersey", status: "Unpaid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-6", studentId: "202500891", feeName: "ICS Organization Fee", status: "Unpaid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-7", studentId: "202500891", feeName: "ICS Intramurals Jersey", status: "Unpaid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-8", studentId: "202601104", feeName: "ICS Organization Fee", status: "Paid", datePaid: "-", timePaid: "-" },
+    { recordId: "REC-9", studentId: "202601104", feeName: "ICS Intramurals Jersey", status: "Paid", datePaid: "-", timePaid: "-" }
+  ]);
 
-  Object.keys(textMap).forEach(function (id) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = textMap[id];
-  });
+  function getOrCreatePaymentRecord(studentId, feeName) {
+    let record = paymentRecords.find(function (r) {
+      return r.studentId === studentId && r.feeName === feeName;
+    });
+    if (!record) {
+      record = {
+        recordId: "REC-" + studentId + "-" + feeName,
+        studentId: studentId,
+        feeName: feeName,
+        status: "Unpaid",
+        datePaid: "-",
+        timePaid: "-"
+      };
+      paymentRecords.push(record);
+    }
+    return record;
+  }
 
-  // Dynamic school-wide fee rows on app.html
-  const schoolFeesBody = document.getElementById("school-fees-body");
-  if (schoolFeesBody) {
-    schoolFeesBody.innerHTML = "";
-    studentApplicableFees.forEach(function (fee, idx) {
-      const feeName = fee.feeDescription || "School-Wide Fee";
-      const amount = fee.feeAmount !== undefined ? "₱ " + fee.feeAmount : "₱ 0";
-      const payment = getFeePaymentRecord(STUDENT.id, getFeeKey(fee, idx));
-      const isPaid = payment && payment.status === "PAID";
-
-      const row = document.createElement("tr");
-      row.innerHTML =
-        "<td>" + feeName + "</td>" +
-        "<td>" + amount + "</td>" +
-        "<td>" + (isPaid && payment.datePaid ? payment.datePaid : "-") + "</td>" +
-        "<td>" + (isPaid && payment.timePaid ? payment.timePaid : "-") + "</td>" +
-        '<td><span class="status-badge ' + (isPaid ? "status-paid" : "status-unpaid") + '">' +
-          (isPaid ? "PAID" : "UNPAID") + "</span></td>" +
-        "<td>" + (isPaid ? '<button type="button" class="view-receipt-btn">View</button>' : "-") + "</td>";
-      schoolFeesBody.appendChild(row);
+  function getApplicableDepartmentFeesForStudent(student) {
+    return departmentFees.filter(function (fee) {
+      return fee.target === "ALL" || fee.target === student.year;
     });
   }
 
-  // Clearance banner on app.html
-  const banner = document.getElementById("clearance-banner");
-  const bannerLabel = document.getElementById("clearance-banner-label");
-  const bannerDetail = document.getElementById("clearance-banner-detail");
-  if (banner && bannerLabel) {
-    const unpaidRows = Array.from(document.querySelectorAll("#school-fees-body tr, #department-fees-body tr"))
-      .filter(function (row) {
-        const badge = row.querySelector(".status-badge");
-        return badge && badge.textContent.trim().toUpperCase() === "UNPAID";
-      }).length;
+  function saveTreasurerState() {
+    saveJson(TREASURER_FEES_KEY, departmentFees);
+    saveJson(TREASURER_STUDENTS_KEY, students);
+    saveJson(TREASURER_PAYMENTS_KEY, paymentRecords);
+  }
 
-    const cleared = unpaidRows === 0;
-    banner.classList.toggle("clearance-paid", cleared);
-    banner.classList.toggle("clearance-unpaid", !cleared);
-    bannerLabel.textContent = cleared ? "CLEARED" : "NOT CLEARED";
-    if (bannerDetail) {
-      bannerDetail.textContent = cleared
-        ? "All school-wide and department fees have been settled."
-        : "You currently have " + unpaidRows + " unpaid fee(s) remaining.";
+  // =========================================================
+  // 4. STUDENT VIEW (app.html & overview.html) & CLEARANCE
+  // =========================================================
+  function renderStudentPortalViews() {
+    const savedFees = getSavedFees();
+    const studentApplicableSchoolFees = savedFees.filter(function (fee) {
+      return feeAppliesToStudent(fee.departmentScope, STUDENT.department);
+    });
+    const studentApplicableDeptFees = getApplicableDepartmentFeesForStudent(STUDENT);
+
+    const totalSchoolFees = BASE_SCHOOL_FEES + studentApplicableSchoolFees.length;
+    const totalDeptFees = studentApplicableDeptFees.length;
+
+    const hasUnpaidSchool = studentApplicableSchoolFees.some(function (fee, idx) {
+      const payment = getFeePaymentRecord(STUDENT.id, getFeeKey(fee, idx));
+      return !(payment && payment.status === "PAID");
+    });
+
+    const hasUnpaidDept = studentApplicableDeptFees.some(function (fee) {
+      const rec = getOrCreatePaymentRecord(STUDENT.id, fee.name);
+      return String(rec.status).toLowerCase() !== "paid";
+    });
+
+    const isOverallCleared = !hasUnpaidSchool && !hasUnpaidDept;
+
+    const textMap = {
+      "student-name": STUDENT.name,
+      "student-id": STUDENT.id,
+      "student-year-section": STUDENT.yearSection,
+      "current-semester": SEMESTER,
+      "school-fees-count": String(totalSchoolFees),
+      "department-fees-count": String(totalDeptFees),
+      "clearance-status": isOverallCleared ? "Cleared" : "Not Cleared",
+      "announcement-text": "Welcome to SPOT System! You currently have " + totalSchoolFees +
+        " school fees and " + totalDeptFees + " department fees for " + SEMESTER + "."
+    };
+
+    Object.keys(textMap).forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = textMap[id];
+    });
+
+    const schoolFeesBody = document.getElementById("school-fees-body");
+    if (schoolFeesBody) {
+      schoolFeesBody.innerHTML = "";
+      studentApplicableSchoolFees.forEach(function (fee, idx) {
+        const payment = getFeePaymentRecord(STUDENT.id, getFeeKey(fee, idx));
+        const isPaid = payment && payment.status === "PAID";
+        const row = document.createElement("tr");
+        row.innerHTML =
+          "<td>" + (fee.feeDescription || "School-Wide Fee") + "</td>" +
+          "<td>" + (fee.feeAmount !== undefined ? "₱ " + fee.feeAmount : "₱ 0") + "</td>" +
+          "<td>" + (isPaid && payment.datePaid ? payment.datePaid : "-") + "</td>" +
+          "<td>" + (isPaid && payment.timePaid ? payment.timePaid : "-") + "</td>" +
+          '<td><span class="status-badge ' + (isPaid ? "status-paid" : "status-unpaid") + '">' +
+            (isPaid ? "PAID" : "UNPAID") + "</span></td>" +
+          "<td>" + (isPaid ? '<button type="button" class="view-receipt-btn">View</button>' : "-") + "</td>";
+        schoolFeesBody.appendChild(row);
+      });
+    }
+
+    const deptFeesBody = document.getElementById("department-fees-body");
+    if (deptFeesBody) {
+      deptFeesBody.innerHTML = "";
+      if (!studentApplicableDeptFees.length) {
+        deptFeesBody.innerHTML = '<tr><td colspan="6">No department fees assigned yet.</td></tr>';
+      } else {
+        studentApplicableDeptFees.forEach(function (fee) {
+          const rec = getOrCreatePaymentRecord(STUDENT.id, fee.name);
+          const isPaid = String(rec.status).toLowerCase() === "paid";
+          const row = document.createElement("tr");
+          row.innerHTML =
+            "<td>" + fee.name + "</td>" +
+            "<td>₱ " + Number(fee.amount) + "</td>" +
+            "<td>" + (isPaid && rec.datePaid && rec.datePaid !== "-" ? rec.datePaid : "—") + "</td>" +
+            "<td>" + (isPaid && rec.timePaid && rec.timePaid !== "-" ? rec.timePaid : "—") + "</td>" +
+            '<td><span class="status-badge ' + (isPaid ? "status-paid" : "status-unpaid") + '">' +
+              (isPaid ? "PAID" : "UNPAID") + "</span></td>" +
+            "<td>" + (isPaid ? '<button type="button" class="view-receipt-btn">View</button>' : "—") + "</td>";
+          deptFeesBody.appendChild(row);
+        });
+      }
+    }
+
+    const banner = document.getElementById("clearance-banner");
+    const bannerLabel = document.getElementById("clearance-banner-label");
+    const bannerDetail = document.getElementById("clearance-banner-detail");
+    if (banner && bannerLabel) {
+      const unpaidRows = Array.from(document.querySelectorAll("#school-fees-body tr, #department-fees-body tr"))
+        .filter(function (row) {
+          const badge = row.querySelector(".status-badge");
+          return badge && badge.textContent.trim().toUpperCase() === "UNPAID";
+        }).length;
+
+      banner.classList.toggle("clearance-paid", isOverallCleared);
+      banner.classList.toggle("clearance-unpaid", !isOverallCleared);
+      bannerLabel.textContent = isOverallCleared ? "CLEARED" : "NOT CLEARED";
+      if (bannerDetail) {
+        bannerDetail.textContent = isOverallCleared
+          ? "All school-wide and department fees have been settled."
+          : "You currently have " + unpaidRows + " unpaid fee(s) remaining.";
+      }
     }
   }
 
-  // Admin overview & manageable fee list
+  // =========================================================
+  // 5. SCHOOL ADMIN FEES, LOOKUP & RECEIPT
+  // =========================================================
   const overviewFilter = document.getElementById("overview-dept-filter");
   const overviewReset = document.getElementById("overview-reset-filter-btn");
   const manageFilter = document.getElementById("manage-dept-filter");
@@ -219,6 +339,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const postedFeesManageList = document.getElementById("posted-fees-manage-list");
 
   function getFilterVal(selectEl) { return selectEl ? normalizeScope(selectEl.value) : "ALL"; }
+
+  function renderAdminSchoolFeeSummary(fees) {
+    const semEl = document.getElementById("admin-current-semester");
+    const studentsEl = document.getElementById("admin-total-students");
+    const feeCountEl = document.getElementById("admin-school-fees-count");
+    const deptListEl = document.getElementById("admin-departments-list");
+
+    if (semEl) semEl.textContent = SEMESTER;
+    if (studentsEl) studentsEl.textContent = String(DEPT_STUDENT_COUNTS.ALL || 900);
+    if (feeCountEl) feeCountEl.textContent = String(fees.length);
+    if (deptListEl) deptListEl.textContent = DEPARTMENTS.join(", ");
+  }
 
   function renderAdminOverview(fees) {
     if (!feeBreakdownList) return;
@@ -284,22 +416,21 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div class="added-fee-info"><strong>' + (item.fee.feeDescription || "School-Wide Fee") +
         "</strong><span>Amount: ₱ " + amount + " | Due: " + (item.fee.feeDeadline || "Not set") +
         " | Scope: " + scope + " | Students: " + count + " | Expected: ₱ " + (amount * count) + "</span></div>" +
-        '<button type="button" class="remove-fee-btn" data-index="' + item.i + '">Delete</button>';
+        '<button type="button" class="remove-fee-btn" data-index="' + item.i + '">Remove Fee</button>';
       postedFeesManageList.appendChild(box);
     });
 
     postedFeesManageList.querySelectorAll(".remove-fee-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         deleteFeeAtIndex(Number(btn.getAttribute("data-index")));
-        const updated = getSavedFees();
-        renderManageableFees(updated);
-        renderAdminOverview(updated);
+        refreshAdminViews();
       });
     });
   }
 
   function refreshAdminViews() {
     const fees = getSavedFees();
+    renderAdminSchoolFeeSummary(fees);
     renderAdminOverview(fees);
     renderManageableFees(fees);
   }
@@ -321,16 +452,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   refreshAdminViews();
 
-  // Add school-wide fee form
   const form = document.getElementById("school-wide-fee-form");
   const errorEl = document.getElementById("fee-form-error");
   const resetBtn = document.getElementById("delete-form");
-
-  function toggleError(el, msg) {
-    if (!el) return;
-    el.textContent = msg || "";
-    el.hidden = !msg;
-  }
 
   if (form) {
     form.addEventListener("submit", function (event) {
@@ -365,6 +489,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       refreshAdminViews();
+      renderStudentPortalViews();
       form.reset();
       alert("School-wide fee added! Open or refresh the student or admin overview pages to see it.");
     });
@@ -372,7 +497,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (resetBtn) resetBtn.addEventListener("click", function () { toggleError(errorEl, ""); });
 
-  // Student lookup & payment status toggle
   const lookupForm = document.getElementById("student-lookup-form");
   const lookupError = document.getElementById("lookup-error");
   const lookupResult = document.getElementById("student-lookup-result");
@@ -381,7 +505,6 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderStudentLookup(student, dept) {
     if (!lookupResult) return;
     const applicable = getSavedFees().filter(function (f) { return feeAppliesToStudent(f.departmentScope, dept); });
-
     let unpaidCount = 0;
     let feesHtml = "";
 
@@ -418,7 +541,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const isCleared = unpaidCount === 0;
-    const clearanceBadgeClass = isCleared ? "status-paid" : "status-unpaid";
+    const badgeClass = isCleared ? "status-paid" : "status-unpaid";
     const clearanceText = isCleared
       ? "Cleared in School-Wide Fees"
       : "Not Yet Cleared in School-Wide Fees (" + unpaidCount + " remaining fee" + (unpaidCount > 1 ? "s" : "") + ")";
@@ -429,7 +552,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "<p><strong>Student ID:</strong> " + student.id + "</p>" +
         "<p><strong>Department:</strong> " + dept + "</p>" +
         "<p><strong>Year &amp; Section:</strong> " + student.yearSection + "</p>" +
-        '<p><strong>Clearance Status:</strong> <span class="status-badge ' + clearanceBadgeClass + '">' + clearanceText + "</span></p>" +
+        '<p><strong>Clearance Status:</strong> <span class="status-badge ' + badgeClass + '">' + clearanceText + "</span></p>" +
       "</div><h3>Applicable Fees</h3>" + feesHtml;
     lookupResult.hidden = false;
 
@@ -445,10 +568,7 @@ document.addEventListener("DOMContentLoaded", function () {
     resetLookupBtn.addEventListener("click", function () {
       if (lookupForm) lookupForm.reset();
       toggleError(lookupError, "");
-      if (lookupResult) {
-        lookupResult.hidden = true;
-        lookupResult.innerHTML = "";
-      }
+      if (lookupResult) { lookupResult.hidden = true; lookupResult.innerHTML = ""; }
       const idInput = document.getElementById("lookup-student-id");
       if (idInput) idInput.focus();
     });
@@ -490,7 +610,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Receipt modal
   const receiptSection = document.getElementById("receipt-section");
   const receiptDetails = document.getElementById("receipt-details");
   const printBtn = document.getElementById("print-receipt-btn");
@@ -530,4 +649,226 @@ document.addEventListener("DOMContentLoaded", function () {
       receiptSection.hidden = true;
     });
   }
+
+  // =========================================================
+  // 6. TREASURER DASHBOARD RENDERING & CONTROLS
+  // =========================================================
+  function refreshTreasurerUI() {
+    saveTreasurerState();
+    const statEl = document.getElementById("statFeeCount");
+    if (statEl) statEl.textContent = String(departmentFees.length);
+    renderPostedFeesManageList();
+    renderPaymentTable();
+    renderClearanceTable();
+    renderStudentPortalViews();
+  }
+
+  const dateElement = document.getElementById("lastLoginDate") || document.getElementById("last-login-date");
+  const timeElement = document.getElementById("lastLoginTime") || document.getElementById("last-login-time");
+  if (dateElement || timeElement) {
+    const prevSession = localStorage.getItem(TREASURER_SESSION_KEY);
+    if (prevSession) localStorage.setItem(TREASURER_LAST_LOGIN_KEY, prevSession);
+    localStorage.setItem(TREASURER_SESSION_KEY, new Date().toISOString());
+
+    const savedLastLogin = localStorage.getItem(TREASURER_LAST_LOGIN_KEY);
+    if (savedLastLogin) {
+      const d = new Date(savedLastLogin);
+      if (dateElement) dateElement.textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      if (timeElement) timeElement.textContent = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+    } else {
+      if (dateElement) dateElement.textContent = "First Login";
+      if (timeElement) timeElement.textContent = "Current Session";
+    }
+  }
+
+  function renderPaymentTable() {
+    const tbody = document.getElementById("paymentTableBody");
+    if (!tbody) return;
+
+    const searchInput = document.getElementById("studentSearch");
+    const yearSelect = document.getElementById("yearFilter");
+    const statusSelect = document.getElementById("statusFilter");
+    const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const yearFilter = yearSelect ? yearSelect.value : "ALL";
+    const statusFilter = statusSelect ? statusSelect.value : "ALL";
+
+    tbody.innerHTML = "";
+    students.forEach(function (student) {
+      if (yearFilter !== "ALL" && student.year !== yearFilter) return;
+      if (searchTerm && !(student.name.toLowerCase().includes(searchTerm) || student.id.toLowerCase().includes(searchTerm))) {
+        return;
+      }
+
+      const applicableFees = getApplicableDepartmentFeesForStudent(student);
+      applicableFees.forEach(function (fee) {
+        const record = getOrCreatePaymentRecord(student.id, fee.name);
+        if (statusFilter !== "ALL" && record.status !== statusFilter) return;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" + student.id + "</td>" +
+          "<td>" + student.name + "</td>" +
+          "<td>" + student.year + "</td>" +
+          "<td>" + fee.name + "</td>" +
+          "<td>₱" + Number(fee.amount).toFixed(2) + "</td>" +
+          "<td>" +
+            '<select class="status-select ' + record.status.toLowerCase() + '" data-record-id="' + record.recordId + '">' +
+              '<option value="Paid"' + (record.status === "Paid" ? " selected" : "") + ">Paid</option>" +
+              '<option value="Unpaid"' + (record.status === "Unpaid" ? " selected" : "") + ">Unpaid</option>" +
+            "</select>" +
+          "</td>";
+        tbody.appendChild(tr);
+      });
+    });
+
+    tbody.querySelectorAll(".status-select").forEach(function (select) {
+      select.addEventListener("change", function (e) {
+        const record = paymentRecords.find(function (r) { return r.recordId === e.target.getAttribute("data-record-id"); });
+        if (record) {
+          record.status = e.target.value;
+          const isPaid = String(record.status).toLowerCase() === "paid";
+          const now = new Date();
+          record.datePaid = isPaid ? now.toLocaleDateString("en-CA") : "-";
+          record.timePaid = isPaid ? now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "-";
+          refreshTreasurerUI();
+        }
+      });
+    });
+  }
+
+  function renderPostedFeesManageList() {
+    const listEl = document.getElementById("postedFeesManageList");
+    if (!listEl) return;
+
+    listEl.innerHTML = "";
+    if (!departmentFees.length) {
+      listEl.innerHTML = '<div class="empty-state-banner" role="status"><p><strong>No added department fees yet.</strong> Use the form below to post a required fee.</p></div>';
+      return;
+    }
+
+    departmentFees.forEach(function (fee, idx) {
+      const box = document.createElement("div");
+      box.className = "added-fee-item";
+      box.innerHTML =
+        '<div class="added-fee-info"><strong>' + fee.name +
+        "</strong><span>Amount: ₱ " + Number(fee.amount) +
+        " | Due: " + (fee.dueDate || "Not set") +
+        " | Target: " + (fee.target === "ALL" ? "All ICS Students" : fee.target) + "</span></div>" +
+        '<button type="button" class="remove-fee-btn delete-dept-fee-btn" data-fee-index="' + idx + '">Remove Fee</button>';
+      listEl.appendChild(box);
+    });
+
+    listEl.querySelectorAll(".delete-dept-fee-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const idx = Number(btn.getAttribute("data-fee-index"));
+        const removed = departmentFees[idx];
+        if (!removed) return;
+        departmentFees.splice(idx, 1);
+        paymentRecords = paymentRecords.filter(function (r) { return r.feeName !== removed.name; });
+        refreshTreasurerUI();
+      });
+    });
+  }
+
+  function renderClearanceTable() {
+    const tbody = document.getElementById("clearanceTableBody");
+    if (!tbody) return;
+
+    const searchInput = document.getElementById("clearanceSearch");
+    const filterSelect = document.getElementById("clearanceStatusFilter");
+    const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const clearanceFilter = filterSelect ? filterSelect.value : "ALL";
+
+    tbody.innerHTML = "";
+    students.forEach(function (student) {
+      if (searchTerm && !(student.name.toLowerCase().includes(searchTerm) || student.id.toLowerCase().includes(searchTerm))) return;
+
+      const applicableFees = getApplicableDepartmentFeesForStudent(student);
+      const totalRequired = applicableFees.length;
+      const totalPaid = applicableFees.filter(function (fee) {
+        const rec = getOrCreatePaymentRecord(student.id, fee.name);
+        return String(rec.status).toLowerCase() === "paid";
+      }).length;
+
+      const isCleared = totalRequired > 0 && totalPaid === totalRequired;
+      const statusLabel = isCleared ? "Cleared" : "Not Cleared";
+
+      if (clearanceFilter !== "ALL" && statusLabel !== clearanceFilter) return;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + student.id + "</td>" +
+        "<td>" + student.name + "</td>" +
+        "<td>" + student.year + "</td>" +
+        "<td>" + totalPaid + " / " + totalRequired + " Paid</td>" +
+        '<td><span class="badge ' + (isCleared ? "badge-cleared" : "badge-pending") + '">' + statusLabel + "</span></td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  const treasurerFeeForm = document.getElementById("postFeeForm");
+  const treasurerFeeError = document.getElementById("fee-form-error");
+  const treasurerClearFormBtn = document.getElementById("delete-form");
+
+  if (treasurerFeeForm) {
+    treasurerFeeForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      toggleError(treasurerFeeError, "");
+
+      const descInput = document.getElementById("fee-description") || document.getElementById("feeName");
+      const amountInput = document.getElementById("fee-amount") || document.getElementById("feeAmount");
+      const deadlineInput = document.getElementById("fee-deadline") || document.getElementById("feeDueDate");
+      const targetInput = document.getElementById("feeTarget");
+
+      const name = descInput ? descInput.value.trim() : "";
+      const amount = amountInput ? Number(amountInput.value) : NaN;
+      const dueDate = deadlineInput ? deadlineInput.value : "";
+      const target = targetInput ? targetInput.value : "ALL";
+
+      if (!name) {
+        toggleError(treasurerFeeError, "Please enter a fee description.");
+        if (descInput) descInput.focus();
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        toggleError(treasurerFeeError, "Please enter a valid amount greater than 0.");
+        if (amountInput) amountInput.focus();
+        return;
+      }
+
+      departmentFees.push({ name: name, amount: amount, target: target, dueDate: dueDate });
+      students.forEach(function (student) {
+        if (target === "ALL" || student.year === target) {
+          paymentRecords.push({
+            recordId: "REC-" + Date.now() + "-" + Math.random().toString(36).substring(2, 6),
+            studentId: student.id,
+            feeName: name,
+            status: "Unpaid",
+            datePaid: "-",
+            timePaid: "-"
+          });
+        }
+      });
+
+      treasurerFeeForm.reset();
+      refreshTreasurerUI();
+      alert('"' + name + '" has been posted and billed to ' + (target === "ALL" ? "All ICS Students" : target) + ".");
+    });
+  }
+
+  if (treasurerClearFormBtn) {
+    treasurerClearFormBtn.addEventListener("click", function () { toggleError(treasurerFeeError, ""); });
+  }
+
+  ["studentSearch", "yearFilter", "statusFilter"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(id === "studentSearch" ? "input" : "change", renderPaymentTable);
+  });
+
+  ["clearanceSearch", "clearanceStatusFilter"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(id === "clearanceSearch" ? "input" : "change", renderClearanceTable);
+  });
+
+  refreshTreasurerUI();
 });
