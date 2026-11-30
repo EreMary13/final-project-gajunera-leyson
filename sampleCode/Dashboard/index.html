@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOTS - Department Treasurer Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+        <h2>SPOT SYSTEM</h2>
+        <hr />
+
+        <nav class="sidebar-nav">
+           <button class="nav-item" data-target="view-dashboard">
+             <i class="fa-solid fa-table-columns"></i>
+             <span>Dashboard</span>
+           </button>
+            <button class="nav-item" data-target="view-fee-posting">
+              <i class="fa-solid fa-money-bill"></i>
+              <span>Fee Posting</span>
+            </button>
+            <button class="nav-item" data-target="view-students">
+              <i class="fa-solid fa-users"></i>
+              <span>Student's Profile</span>
+            </button>
+        </nav>
+            <div class="sidebar-footer">
+            <p>Last Login:</p>
+            <p id="lastLoginDate">First time login</p>
+            <p id="lastLoginTime"></p>
+            </div>
+            
+        </aside>
+
+        <!--Ribbon-->
+            <div class="main-wrapper">
+                <header class="top-navbar">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="account-btn" id="accountBtn">
+                        <i class="fa-solid fa-user"></i>
+                        <span>My Account</span>
+                    </button>
+                </header>
+
+                <main class="content-area">
+                    <selection id="view-dashboard" class="view active">
+                        <div class="banner-box">
+                            <div class="banner-header">
+                                <h3>Department Clearance Overview</h3>
+                                <span class="badge-live">Live Status</span>
+                            </div>
+                            <p class="Banner-subtext">
+                                Students are automatically marked <strong>Cleared</strong>
+                                once all required Institute fees are marked <strong>Paid</strong>
+                            </p>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h4 id="statSemester">1st Semester A.Y. 2026-2027</h4>
+                                <p>Current Semester and Academic Year</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4 id="statInstitute">Institute for Computer Studies</h4>
+                                <p>Current Institute</p>
+                            </div>
+                             <div class="stat-card">
+                                <h4 id="statStudentCount">530</h4>
+                                <p>Number of ICS Students</p>
+                            </div>
+                            <div class="stat-card">
+                            <h4 id="statFeeCount">3</h4>
+                            <p>Number of Department Fees</p>
+                            </div>
+                        </div>
+                        <div class="panel-box mt-20">
+            <div class="panel-header">
+              <h3>Student Clearance List (US3)</h3>
+              <input type="text" id="clearanceSearch" class="form-input" placeholder="Search ID or Name..." />
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Year Level</th>
+                    <th>Paid / Required Fees</th>
+                    <th>Clearance Status</th>
+                  </tr>
+                </thead>
+                <tbody id="clearanceTableBody">
+                  <!-- Populated by overview.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+                    </selection>
+
+
+
+            <header class="top-navbar">
+        
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Sidebar" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                </button>
+
+             <!-- Upper-Right My Account Dropdown -->
+                <div class="account-dropdown" id="accountDropdown">
+                    <button class="account-btn" id="accountBtn" aria-expanded="false">
+                        <i class="fa-regular fa-circle-user account-icon"></i>
+                            <span>My Account</span>
+                            <i class="fa-solid fa-caret-down dropdown-arrow"></i>
+                    </button>
+
+                <div class="dropdown-menu" id="dropdownMenu">
+                <div class="user-info">
+                <p class="user-name" id="accountUserName">LEYSON, KLAIRE MARIE</p>
+                <p class="user-id" id="accountUserId">ID: 20250000</p>
+                </div>
+                 <hr class="dropdown-divider" />
+                <button class="logout-btn" id="logoutBtn">Log Out</button>
+                </div>
+            </div>
+            </header>
+                </main>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
