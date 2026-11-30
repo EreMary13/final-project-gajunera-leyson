@@ -1,18 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPOTS</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPOT System - Login</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-    <header>
-        <h1>SPOTS</h1>
-        <nav class="main-nav">
-            <a href="app/overview.html">Student App</a>
-             <a href="treasurer-dashboard/overview.html">Department Treasurer</a>
-            <a href="admin/admin-overview.html">School Admin</a>
-        </nav>
-    </header>
+<body class="login-page">
+
+  <main class="container">
+    <div class="login-box">
+
+      <div class="avatar">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
+          <circle cx="32" cy="23" r="10" />
+          <path d="M14 52c2-10 9-15 18-15s16 5 18 15" />
+        </svg>
+      </div>
+
+      <h2>Login</h2>
+
+      <div class="tabs" role="tablist" aria-label="Select Role">
+        <button type="button" class="tab active" data-url="app/overview.html" onclick="selectRole(this)">Student</button>
+        <button type="button" class="tab" data-url="treasurer-dashboard/overview.html" onclick="selectRole(this)">Institute Treasurer</button>
+        <button type="button" class="tab" data-url="admin/admin-overview.html" onclick="selectRole(this)">School Faculty</button>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <span aria-hidden="true">&#9993;</span>
+          <input type="email" id="email" placeholder="Institutional Email" />
+        </div>
+
+        <div class="input-group">
+          <span aria-hidden="true">&#128274;</span>
+          <input type="password" id="password" placeholder="Password" />
+        </div>
+
+        <a class="link" href="#forgot-password" onclick="alert('Demo mode: no password reset needed.'); return false;">Forgot Password?</a>
+
+        <button type="submit" class="login-btn">Log-in</button>
+
+        <a class="link" href="#signup" onclick="alert('Demo mode: select a role tab and click Log-in.'); return false;">Sign-up to Create New Account</a>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    let selectedRoleUrl = "app/overview.html";
+
+    function selectRole(tabEl) {
+      document.querySelectorAll(".login-page .tabs .tab").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+      tabEl.classList.add("active");
+      selectedRoleUrl = tabEl.getAttribute("data-url") || "app/overview.html";
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const activeTab = document.querySelector(".login-page .tabs .tab.active");
+      const targetUrl =
+        (activeTab && activeTab.getAttribute("data-url")) ||
+        selectedRoleUrl ||
+        "app/overview.html";
+      window.location.href = targetUrl;
+    }
+  </script>
 </body>
 </html>
