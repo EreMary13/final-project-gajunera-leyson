@@ -162,10 +162,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const DEFAULT_TREASURER_STUDENTS = [
     { id: "20250000", name: "LEYSON, KLAIRE MARIE", year: "2nd Year" },
-    { id: "2023-00142", name: "Juan Dela Cruz", year: "4th Year" },
-    { id: "2024-00518", name: "Maria Clara Santos", year: "3rd Year" },
-    { id: "2025-00891", name: "Jose Rizalino", year: "2nd Year" },
-    { id: "2026-01104", name: "Gabriela Silang", year: "1st Year" }
+    { id: "202300142", name: "Juan Dela Cruz", year: "4th Year" },
+    { id: "202400518", name: "Maria Clara Santos", year: "3rd Year" },
+    { id: "202500891", name: "Jose Rizalino", year: "2nd Year" },
+    { id: "202601104", name: "Gabriela Silang", year: "1st Year" }
   ];
 
   let departmentFees = loadJson(TREASURER_FEES_KEY, [
