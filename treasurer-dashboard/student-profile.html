@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPOTS - Students’ Profile</title>
+  <title>SPOTS - Student Profiles</title>
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
@@ -15,15 +15,19 @@
 
     <div id="account-menu">
       <button type="button" id="account-toggle-btn" aria-expanded="false">
-        <i class="fa-regular fa-circle-user"></i>
-        <span>My Account</span>
-        <i class="fa-solid fa-caret-down"></i>
+        <span class="account-btn-inner">
+          <svg class="account-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>My Account</span>
+          <span aria-hidden="true">&#9662;</span>
+        </span>
       </button>
 
       <div id="account-dropdown" hidden>
-        <p><strong>GAJUNERA, EIRLLICH MAUREEN</strong></p>
-        <p>ID: 20251111</p>
-        <hr />
+        <p id="header-student-name">GAJUNERA, EIRLLICH MAUREEN</p>
+        <p>ID: <span id="header-student-id">20251111</span></p>
         <a id="logout-link" href="../index.html">Log Out</a>
       </div>
     </div>
@@ -32,10 +36,10 @@
   <nav id="side-nav" aria-label="Main Navigation">
     <h2>SPOT SYSTEM</h2>
     <ul>
-        <li><a href="overview.html" aria-current="page">Dashboard</a></li>
-        <li><a href="student-profile.html">Student Profiles</a></li>
-        <li><a href="treasurer-fee-posting.html">Fee Posting</a></li>
-        <li><a href="#contact">Contact Us</a></li>        
+      <li><a href="overview.html">Dashboard</a></li>
+      <li><a href="student-profile.html" aria-current="page">Student Profiles</a></li>
+      <li><a href="treasurer-fee-posting.html">Fee Posting</a></li>
+      <li><a href="#contact">Contact Us</a></li>
     </ul>
 
     <div id="last-login-info">
@@ -46,7 +50,7 @@
   </nav>
 
   <main>
-    <section id="view-students" class="view-section active">
+    <section id="view-student-profiles" class="view-section active">
       <div class="panel-box">
         <div class="panel-header">
           <div>
@@ -87,6 +91,11 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <section id="contact" class="panel-box mt-24">
+      <h3>Contact Us</h3>
+      <p class="panel-subtext">For fee posting or student clearance concerns, reach out to the Institute / SPOT System support desk.</p>
     </section>
   </main>
 
